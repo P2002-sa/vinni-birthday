@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Vinni 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", cursive;
+      color: #fff;
+      text-align: center;
+      background: pink;
+      animation: bgChange 10s infinite alternate;
+    }
+
+    @keyframes bgChange {
+      0% { background: #ffdde1; }
+      25% { background: #fcbad3; }
+      50% { background: #ffb6c1; }
+      75% { background: #f8cdda; }
+      100% { background: #ffdde1; }
+    }
+
+    .hidden { display: none; }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #ff1493; }
+
+    .cake {
+      width: 200px;
+      margin: auto;
+    }
+
+    .envelope {
+      width: 200px;
+      height: 120px;
+      background: #ff6f91;
+      margin: auto;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 60px solid #ff467e;
+      transition: transform 1s;
+      transform-origin: top;
+    }
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+    .message {
+      display: none;
+      font-size: 20px;
+      color: #fff;
+      margin-top: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .typing {
+      border-right: 2px solid #fff;
+      white-space: pre-wrap;
+      overflow: hidden;
+      animation: blink 0.7s infinite;
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      background: red;
+      border-radius: 50% 50% 50% 50%;
+      animation: float 6s infinite ease-in;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: yellow;
+      top: -10px;
+      animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(120vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="greeting">
+<h1 style="background:linear-gradient(90deg,#b76e79,#d9a6a9,#eec9c9,#b76e79);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glitter 3s infinite linear;">🎉 Happy Birthday my cutie <br>Vinni 🎉</h1>
+    <p>You are the moon of my life 🌙</p>
+    <p>May your day be filled with love and joy 💖</p>
+    <p>Do you wanna see what I made for you?</p>
+    <button onclick="sayYes()">Yes</button>
+    <button onclick="sayNo()">No</button>
+  </div>
+
+  <div id="cakeSection" class="hidden">
+    <img src="./birthday.png" alt="Cake" class="cake">
+    <br>
+    <button onclick="cutCake()">🎂 Let's cut the cake 🎂</button>
+  </div>
+
+  <div id="envelopeSection" class="hidden">
+    <p>There is a hidden message for you 💌</p>
+    <div class="envelope" onclick="openEnvelope()">
+      <div class="flap"></div>
+    </div>
+  </div>
+
+  <div id="messageSection" class="message"></div>
+
+  <audio id="song" src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid"></audio>
+
+  <script>
+    function sayNo() {
+      alert("Please press Yes 😍");
+    }
+
+    function sayYes() {
+      document.getElementById("greeting").classList.add("hidden");
+      document.getElementById("cakeSection").classList.remove("hidden");
+      document.getElementById("song").play();
+      startBalloons();
+      startConfetti();
+    }
+
+    function cutCake() {
+      document.querySelector("#cakeSection img").style.opacity = "0.5";
+      setTimeout(() => {
+        document.getElementById("cakeSection").classList.add("hidden");
+        document.getElementById("envelopeSection").classList.remove("hidden");
+      }, 1000);
+    }
+
+    function openEnvelope() {
+      document.querySelector(".envelope").classList.add("open");
+      setTimeout(() => {
+        document.getElementById("envelopeSection").classList.add("hidden");
+        showMessage();
+      }, 1500);
+    }
+
+    function showMessage() {
+const msg = `
+<span style="color:#ff69b4;">Dear Vinni,</span><br><br>
+
+You are the <span style="color:#ff1493; font-weight:bold;">most special</span> part of my life 💖.  
+On your birthday, I just want to remind you how <span style="color:#ff8c00;">precious</span> you are to me.  
+Every <span style="color:#00ced1;">smile</span> of yours makes my world brighter,  
+every <span style="color:#9370db;">word</span> of yours makes my heart happier. <br><br>
+
+I wish you endless <span style="color:#ff4500;">joy</span>,  
+<span style="color:#32cd32;">love</span>, and  
+<span style="color:#1e90ff;">success</span> in everything you do.  
+
+Today is your day – <span style="color:gold; font-weight:bold;">shine like the star</span> you are 🌟. <br><br>
+
+With all my <span style="color:#e75480;">love</span>, <br>
+<span style="color:#ff1493; font-size:20px; font-weight:bold;">Sandeep 💕</span>
+`;
+      const msgBox = document.getElementById("messageSection");
+      msgBox.style.display = "block";
+      let i = 0;
+      function typeWriter() {
+        if (i < msg.length) {
+          msgBox.innerHTML = "<span class='typing'>" + msg.substring(0, i+1) + "</span>";
+          i++;
+          setTimeout(typeWriter, 50);
+        } else {
+          msgBox.innerHTML = msg; 
+        }
+      }
+      typeWriter();
+    }
+
+    function startBalloons() {
+      setInterval(() => {
+        let balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random() * window.innerWidth + "px";
+        balloon.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 6000);
+      }, 500);
+    }
+
+    function startConfetti() {
+      setInterval(() => {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }, 200);
+    }
+  </script>
+</body>
+</html>
